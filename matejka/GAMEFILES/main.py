@@ -3,6 +3,7 @@ import sys
 from settings import *
 from menu import Menu
 from game import Game
+from login import LoginScreen  # 1. import prihlasovaci obrazovky
 
 # zapnuti pygame a nastaveni okna
 pygame.init()
@@ -13,9 +14,10 @@ clock = pygame.time.Clock()
 # inicializace obrazovek a pisma
 menu = Menu(screen)
 game = Game(screen)
-font_placeholder = pygame.font.SysFont("Courier New", 24, bold=True)
+login_screen = LoginScreen(screen)  # 2. vytvoreni instance login obrazovky
+font_placeholder = pygame.font.SysFont("Arial", 24, bold=True)
 
-# rizeni stavu - menu, hra, nastaveni
+# rizeni stavu - menu, login, hra, nastaveni
 game_state = "MENU"
 
 # smycka
@@ -33,10 +35,12 @@ while running:
             new_state = menu.handle_event(event)
             if new_state == "EXIT":
                 running = False
-            elif new_state in ["GAME", "SETTINGS"]:
-                game_state = new_state
+            elif new_state == "GAME":
+                game_state = "LOGIN"  # 3. po kliknuti na Start jde hrac nejdriv na login
+            elif new_state == "SETTINGS":
+                game_state = "SETTINGS"
 
-        # esc - zpatky z nastaveni (hra si ESC resi sama vcetne resetu)
+        # esc - zpatky z nastaveni (hra i login si ESC resi samy)
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_ESCAPE:
                 if game_state == "SETTINGS":
@@ -46,6 +50,17 @@ while running:
     # menu
     if game_state == "MENU":
         menu.draw()
+
+    # 4. prihlaseni pred spustenim hry
+    elif game_state == "LOGIN":
+        new_state, logged_user = login_screen.handle_events(events)
+        if new_state == "MENU":
+            game_state = "MENU"
+        elif new_state == "GAME" and logged_user:
+            game.current_player = logged_user
+            game.reset_game()
+            game_state = "GAME"
+        login_screen.draw()
 
     # hra
     elif game_state == "GAME":

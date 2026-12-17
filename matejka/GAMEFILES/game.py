@@ -1,6 +1,6 @@
 import random
 import pygame
-
+from database import init_db, uloz_skore
 
 class Game:
     """herni smycka a fyzika"""
@@ -45,6 +45,10 @@ class Game:
         # Stav hry - skore a game over
         self.score = 0.0
         self.game_over = False
+
+        # Propojeni s databazi a vychozi hrac
+        init_db()
+        self.current_player = "Host"
 
     def reset_game(self) -> None:
         """Restart a reset promennych pokud se hrac restartuje"""
@@ -116,10 +120,11 @@ class Game:
             if obs.right < 0:
                 self.obstacles.remove(obs)
 
-            # Detekce nárazu hráče do překážky
+            # Detekce narazu hrace do prekazky
             if self.player.colliderect(obs):
-                self.game_over = True
-                #  TODO - pozdeji databaze zapisovani
+                if not self.game_over:
+                    self.game_over = True
+                    uloz_skore(self.current_player, int(self.score))
 
         # pricitani skore a zrychlovani hry - nastavitelne
         self.score += 0.25

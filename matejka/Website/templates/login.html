@@ -11,8 +11,8 @@
     <div class="update-entry">
       <p class="update-title">Přihlaš se do hry</p>
 
-      <!-- Náhled formuláře bez odesílací akce -->
-      <form>
+      <!-- Formular napojeny na Flask POST /login -->
+      <form method="POST" action="{{ url_for('login') }}">
         <div class="form-group">
           <label for="username">Uživatelské jméno:</label>
           <input type="text" id="username" name="username" autocomplete="username" maxlength="50" required />
@@ -24,7 +24,7 @@
         {% if error %}
           <p class="error-msg">{{ error }}</p>
         {% endif %}
-        <button type="button" class="btn btn-primary">Přihlásit se</button>
+        <button type="submit" class="btn btn-primary">Přihlásit se</button>
         <a href="{{ url_for('register') }}" class="btn">Registrovat</a>
       </form>
 

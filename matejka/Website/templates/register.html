@@ -12,7 +12,7 @@
       <p class="update-title">Založ si účet</p>
 
       <!-- Náhled zatím bez připojení k databázi -->
-      <form>
+      <form method="POST" action="{{ url_for('register') }}">
         <div class="form-group">
           <label for="username">Uživatelské jméno:</label>
           <input type="text" id="username" name="username" autocomplete="username" maxlength="50" required />
@@ -24,7 +24,7 @@
         {% if error %}
           <p class="error-msg">{{ error }}</p>
         {% endif %}
-        <button type="button" class="btn btn-primary">Zaregistrovat se</button>
+        <button type="submit" class="btn btn-primary">Zaregistrovat se</button>
         <a href="{{ url_for('login') }}" class="btn">Přejít na login</a>
       </form>
 

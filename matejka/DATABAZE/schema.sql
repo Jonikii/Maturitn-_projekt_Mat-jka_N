@@ -11,7 +11,6 @@ CREATE TABLE IF NOT EXISTS uzivatel (
     id_uzivatele INTEGER PRIMARY KEY AUTOINCREMENT,
     uzivatelske_jmeno VARCHAR(50) NOT NULL UNIQUE,
     heslo_hash VARCHAR(255) NOT NULL,
-    email VARCHAR(100) NOT NULL UNIQUE,
     datum_registrace DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
